@@ -1,0 +1,248 @@
+/* h1{
+    font-family: "Roboto Mono", monospace;
+} */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /*esto mantiene el ancho y alto a pesar del padding y el boder*/
+    font-family:"Roboto Mono", monospace;
+    list-style: none;
+    text-decoration: none; 
+    color: white;   
+}
+
+
+body{
+    background-color: black;
+}
+
+header{
+    position: fixed;  /* esto hace que el header se quede fijo en la parte superior*/
+    right: 0;
+    top: 0;
+    z-index: 100; /*esto hace que el header se mustre por encima*/
+    width: 100%;
+    display: flex; /* esto har qye los elementos se pongan en linea*/ 
+    align-items: center; /*centra verticalmente*/
+    justify-content: space-between; /* separa los elementos a los extremos*/ 
+    padding: 15px 3%;
+    background-color: transparent;
+}
+
+
+.logo{
+    font-size: 30px;
+    font-weight: 800; /* esto es el grueso de las letras*/
+}
+
+
+.nav-list{
+    display: flex;
+}
+
+.nav-list a {
+    margin-left: 60px; /* esto es para separar las palabras*/
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all .5s ease;
+}
+
+
+.nav-list a:hover{
+    border-bottom: 2px solid white;
+}
+
+
+ #menu-icon{
+    display: none;
+
+} 
+
+#menu-icon{
+    color: white;
+    font-size: 35px;
+    z-index: 101;  /*para que este sobre el header*/
+    cursor: pointer;
+
+}
+
+
+#menu-toggle{
+    display: none;
+}
+
+
+#menu-icon-action{
+    display: none;  /* para que no se le pueda hacer click*/
+}
+
+
+.hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(245.59deg, #31494e 0%, #385e70 25%, #131313 75% ); /*fondo de color radiante*/
+    position: relative; /*para que sea relativo al contenedor*/
+    display: grid; /* para que el hero se pueda dividir en dos columnas*/
+    grid-template-columns: 1fr 1fr; /* las dos columnas*/ 
+    align-items: center; /* alineas verticalmente el hero*/
+    gap: 2rem; /* haya dos rem entre las dos columnas*/ 
+}
+
+
+section{
+    padding: 0 8%;
+}
+
+.hero-text h5{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+.hero-text h1{
+
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 1;
+    margin: 0 0 30px;
+}
+
+
+
+
+.hero-img img{
+    width: 400px;
+    transition: all 1s linear;
+    margin: 0 0 0 100px;
+}
+
+
+.hero-img img:hover{
+    width: 430px;
+    opacity: 0.8;
+}
+
+
+
+.hero-text a{
+    display: inline-block;
+    background-color: #4d4d4d;
+    border: 1px solid transparent;
+    padding: 15px;
+    line-height: 1.4;
+    font-size: 13px;
+    border-radius: 30px;
+    transition: all .5s ease;
+}
+
+
+.hero-text a:hover{
+    transform: translateX(8px);
+    background-color: transparent;
+}
+
+
+.icons{
+    position: absolute;
+    top: 50vh;
+    padding: 0 3%;
+    transform: translateY(-50%);
+}
+
+
+.icons i{
+    display: block;
+    margin: 15px;
+    font-size: 20px;
+    transition: all .3s ease;
+
+}
+
+
+.icons i:hover{
+    color: #4d4d4d;
+    transform: translateY(-5px);
+}
+
+
+
+
+
+@media (max-width:992px){
+    section {
+        padding: 0 3%;
+        transition: .2s;
+    }
+
+    .hero-text{
+        padding-top: 0;
+    }
+
+    .hero-img{
+        text-align: center;
+    }
+
+    .icons{
+        display: none;
+    }
+
+    .hero-img img {
+        width: 80%;
+        margin: 10% 0 0 10%;
+    }
+}
+
+
+@media (max-width:768px){
+    .menu-icon-action{
+        display: block;
+    }
+
+    #menu-icon{
+        display: block;
+    }
+    .hero-text{
+        text-align: center;
+        padding-top: 100px;
+
+    }
+
+    .hero-img img{
+        margin: 0;
+    }
+
+    .hero{
+        height: 100px;
+        gap: 1rem;
+    }
+
+    .nav-list{
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 200px;
+        height: 150px;
+        background-color: rgb(3, 7, 34);
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+        transition: all .1s ease;
+    }
+
+
+    .nav-list a{
+        display: block;
+        max-width: 7px 0;
+        text-align: center;
+    }
+
+
+
+    #menu-toggle:checked + label.menu-icon-action + ul{
+        right: 0;
+    }
+
+}
