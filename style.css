@@ -65,7 +65,7 @@ header{
     font-size: 35px;
     z-index: 101;  /*para que este sobre el header*/
     cursor: pointer;
-
+    display: none;
 }
 
 
@@ -239,10 +239,24 @@ section{
         text-align: center;
     }
 
-
-
-    #menu-toggle:checked + label.menu-icon-action + ul{
+    .nav-list.open{
         right: 0;
     }
 
+
+}
+
+h3{
+    padding: 10px;
+    text-align: center;
+}
+
+p{
+    margin: auto;
+    width: 80%;
+    border-radius: 10px;
+}
+
+html {
+    scroll-behavior: smooth ;
 }
